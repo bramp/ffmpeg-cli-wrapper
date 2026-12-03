@@ -83,6 +83,18 @@ public class FFprobeTest {
   }
 
   @Test
+  public void testGetPacketsAndFrames() {
+    FFmpegProbeResult result = new FFmpegProbeResult();
+    assertTrue(result.getPacketsAndFrames().isEmpty());
+    assertNull(result.packets_and_frames);
+
+    List<FFmpegFrameOrPacket> entries =
+        ImmutableList.of(new FFmpegPacket(), new FFmpegFrame(), new FFmpegPacket());
+    result.packets_and_frames = entries;
+    assertEquals(entries, result.getPacketsAndFrames());
+  }
+
+  @Test
   public void testVersion() throws Exception {
     assertEquals(
         "ffprobe version 3.0.2 Copyright (c) 2007-2016 the FFmpeg developers", ffprobe.version());

@@ -46,6 +46,14 @@ public class FFmpegProbeResult {
     return ImmutableList.copyOf(chapters);
   }
 
+  /** Returns the interleaved packets and frames in probe order. */
+  public List<FFmpegFrameOrPacket> getPacketsAndFrames() {
+    if (packets_and_frames == null) {
+      return Collections.emptyList();
+    }
+    return ImmutableList.copyOf(packets_and_frames);
+  }
+
   /** Returns the list of packets from the probe result. */
   public List<FFmpegPacket> getPackets() {
     if (packets == null) {
