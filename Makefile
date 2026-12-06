@@ -1,27 +1,65 @@
 JDK_VERSIONS := 11 17 21
+MVN ?= mvn
 
-.PHONY: help
+.PHONY: all install format format-check analyze test test-all test-ci fix upgrade clean help version compile check-format check-style examples check-examples
+
+all: format-check analyze test
+
 help:
 	@echo "Usage:"
-	@echo "  make test           - Run full tests (clean verify) on all supported JDKs ($(JDK_VERSIONS))"
-	@echo "  make compile        - Run clean compile on all supported JDKs ($(JDK_VERSIONS))"
+	@echo "  make all            - Run format-check, analyze, and test"
+	@echo "  make install        - Download Maven dependencies offline"
 	@echo "  make format         - Auto-format code (Google Java Style)"
-	@echo "  make check-format   - Check code formatting (Google Java Style)"
-	@echo "  make check-style    - Run checkstyle (Google Java Style)"
+	@echo "  make format-check   - Check code formatting (Google Java Style)"
+	@echo "  make analyze        - Run checkstyle and test-compile"
+	@echo "  make test           - Run tests with current JDK"
+	@echo "  make test-all       - Run full verify on all supported JDKs ($(JDK_VERSIONS))"
+	@echo "  make test-ci        - Run exact CI verification suite"
+	@echo "  make fix            - Apply auto-formatting"
+	@echo "  make upgrade        - Check for dependency and plugin updates"
+	@echo "  make compile        - Run clean compile on all supported JDKs ($(JDK_VERSIONS))"
 	@echo "  make examples       - Regenerate EXAMPLES.md and README.md from test source code"
 	@echo "  make check-examples - Verify EXAMPLES.md and README.md are up to date"
 	@echo "  make version        - Show current project version"
 	@echo "  make test-jdk-XX    - Run tests on a specific JDK version (e.g., make test-jdk-11)"
 
-.PHONY: version
+install:
+	$(MVN) --batch-mode --no-transfer-progress dependency:go-offline -Dgpg.skip
+
 version:
-	@mvn help:evaluate -Dexpression=project.version -q -DforceStdout
+	@$(MVN) help:evaluate -Dexpression=project.version -q -DforceStdout
 	@echo
 
-.PHONY: test
-test: $(addprefix test-jdk-,$(JDK_VERSIONS))
+format:
+	$(MVN) fmt:format
 
-.PHONY: compile
+format-check:
+	$(MVN) fmt:check
+
+check-format: format-check
+
+analyze:
+	$(MVN) checkstyle:check test-compile -Dgpg.skip
+
+check-style:
+	$(MVN) checkstyle:check
+
+test:
+	$(MVN) test -Dgpg.skip
+
+test-all: $(addprefix test-jdk-,$(JDK_VERSIONS))
+
+test-ci:
+	$(MVN) --batch-mode --no-transfer-progress fmt:check checkstyle:check verify -Dgpg.skip
+
+fix: format
+
+upgrade:
+	$(MVN) versions:display-dependency-updates versions:display-plugin-updates
+
+clean:
+	$(MVN) clean
+
 compile: $(addprefix compile-jdk-,$(JDK_VERSIONS))
 
 test-jdk-%:
@@ -42,8 +80,8 @@ test-jdk-%:
 		exit 1; \
 	fi; \
 	export JAVA_HOME="$$actual_home"; \
-	mvn -version; \
-	mvn clean verify -Dgpg.skip
+	$(MVN) -version; \
+	$(MVN) clean verify -Dgpg.skip
 
 compile-jdk-%:
 	@echo "------------------------------------------------------------"
@@ -63,26 +101,12 @@ compile-jdk-%:
 		exit 1; \
 	fi; \
 	export JAVA_HOME="$$actual_home"; \
-	mvn -version; \
-	mvn clean compile
+	$(MVN) -version; \
+	$(MVN) clean compile
 
-.PHONY: format
-format:
-	mvn fmt:format
-
-.PHONY: check-format
-check-format:
-	mvn fmt:check
-
-.PHONY: check-style
-check-style:
-	mvn checkstyle:check
-
-.PHONY: examples
 examples:
 	python3 tools/generate_examples.py
 
-.PHONY: check-examples
 check-examples:
 	@python3 tools/generate_examples.py
 	@if ! git diff --quiet EXAMPLES.md README.md; then \

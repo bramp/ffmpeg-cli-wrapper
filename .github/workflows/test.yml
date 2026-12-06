@@ -2,32 +2,42 @@ name: Test
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
   pull_request:
-    branches: [ "main" ]
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   format:
     runs-on: ubuntu-latest
     name: Format Check
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v6.3.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
 
       - name: Check formatting (Google Java Style)
-        run: mvn --batch-mode fmt:check
+        run: mvn --batch-mode --no-transfer-progress fmt:check
 
       - name: Check style (Google Java Style)
-        run: mvn --batch-mode checkstyle:check
+        run: mvn --batch-mode --no-transfer-progress checkstyle:check
 
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -36,25 +46,25 @@ jobs:
     name: Test JDK ${{ matrix.java-version }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up FFmpeg
-        uses: Wandalen/wretry.action@v3.8.0
+        uses: Wandalen/wretry.action@e68c23e6309f2871ca8ae4763e7629b9c258e1ea # v3.8.0
         with:
-          action: FedericoCarboni/setup-ffmpeg@v3
+          action: FedericoCarboni/setup-ffmpeg@36c6454b5a2348e7794ba2d82a21506605921e3d
           attempt_limit: 3
           attempt_delay: 5000
           with: '{ "ffmpeg-version": "release" }'
 
       - name: Set up JDK ${{ matrix.java-version }}
-        uses: actions/setup-java@v6.3.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: ${{ matrix.java-version }}
-          distribution: 'temurin'
-          cache: maven
+          distribution: "temurin"
+          cache: "maven"
 
       - name: Test with Maven
-        run: mvn --batch-mode verify -Dgpg.skip
+        run: mvn --batch-mode --no-transfer-progress verify -Dgpg.skip
 
       - name: Check EXAMPLES.md is up to date
         if: matrix.java-version == '21'
@@ -66,7 +76,23 @@ jobs:
             exit 1
           fi
 
+  dependency-submission:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    name: Dependency Submission
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+
       - name: Update dependency graph
-        if: matrix.java-version == '21' && github.event_name == 'push'
-        uses: advanced-security/maven-dependency-submission-action@v6
+        uses: advanced-security/maven-dependency-submission-action@a64327a7329c9939cf675e458452febe1894a70c # v6
         continue-on-error: true

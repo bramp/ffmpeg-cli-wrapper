@@ -1,6 +1,6 @@
 # FFmpeg CLI Wrapper for Java
 
-by Andrew Brampton ([bramp.net](https://bramp.net)) (c) 2013-2024
+by Andrew Brampton ([bramp.net](https://bramp.net)) (c) 2013-2026
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/bramp)
 

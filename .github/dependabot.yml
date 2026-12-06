@@ -1,9 +1,38 @@
 version: 2
 updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7       # Baseline safety net before adopting new releases
+      semver-major-days: 30 # Wait for the community to surface breaking changes
+      semver-minor-days: 14 # Balance new features and stability
+      semver-patch-days: 3  # Short wait to avoid immediately yanked patches
+    groups:
+      actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
   - package-ecosystem: "maven"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "friday"
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 14
+      semver-patch-days: 3
+    groups:
+      dependencies-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
     ignore:
       # Grizzly 4.0.x is the last version for Java 11.
       # Grizzly 4.1.x requires Java 17.
@@ -17,8 +46,3 @@ updates:
       # TODO: Remove this ignore rule when bumping base.java.version beyond 11.
       - dependency-name: "com.google.errorprone:error_prone_core"
         versions: [">= 2.32.0"]
-
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
