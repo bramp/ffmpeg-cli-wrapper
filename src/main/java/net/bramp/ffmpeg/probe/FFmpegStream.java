@@ -11,218 +11,304 @@ import org.apache.commons.lang3.math.Fraction;
 /** Represents a media stream from an FFprobe result. */
 public class FFmpegStream {
   /**
+   * Zero-based stream index.
+   *
    * @deprecated Use {@link #getIndex()} instead.
    */
   @Deprecated public int index;
 
   /**
+   * Short codec name.
+   *
    * @deprecated Use {@link #getCodecName()} instead.
    */
   @Deprecated public String codec_name;
 
   /**
+   * Long descriptive codec name.
+   *
    * @deprecated Use {@link #getCodecLongName()} instead.
    */
   @Deprecated public String codec_long_name;
 
   /**
+   * Codec profile.
+   *
    * @deprecated Use {@link #getProfile()} instead.
    */
   @Deprecated public String profile;
 
   /**
+   * Media codec type.
+   *
    * @deprecated Use {@link #getCodecType()} instead.
    */
   @Deprecated public CodecType codec_type;
 
   /**
+   * Codec time base.
+   *
    * @deprecated Use {@link #getCodecTimeBase()} instead.
    */
   @Deprecated public Fraction codec_time_base;
 
   /**
+   * Codec tag as a string.
+   *
    * @deprecated Use {@link #getCodecTagString()} instead.
    */
   @Deprecated public String codec_tag_string;
 
   /**
+   * Codec tag as a hexadecimal string.
+   *
    * @deprecated Use {@link #getCodecTag()} instead.
    */
   @Deprecated public String codec_tag;
 
   /**
+   * Video width in pixels.
+   *
    * @deprecated Use {@link #getWidth()} instead.
    */
   @Deprecated public int width;
 
   /**
+   * Video height in pixels.
+   *
    * @deprecated Use {@link #getHeight()} instead.
    */
   @Deprecated public int height;
 
   /**
+   * Number of B-frames or B-frame flag.
+   *
    * @deprecated Use {@link #getHasBFrames()} instead.
    */
   @Deprecated public int has_b_frames;
 
   /**
+   * Sample aspect ratio.
+   *
    * @deprecated Use {@link #getSampleAspectRatio()} instead.
    */
   @Deprecated public String sample_aspect_ratio; // TODO: Change to a Ratio/Fraction object
 
   /**
+   * Display aspect ratio.
+   *
    * @deprecated Use {@link #getDisplayAspectRatio()} instead.
    */
   @Deprecated public String display_aspect_ratio;
 
   /**
+   * Video pixel format.
+   *
    * @deprecated Use {@link #getPixFmt()} instead.
    */
   @Deprecated public String pix_fmt;
 
   /**
+   * Codec level.
+   *
    * @deprecated Use {@link #getLevel()} instead.
    */
   @Deprecated public int level;
 
   /**
+   * Chroma sample location.
+   *
    * @deprecated Use {@link #getChromaLocation()} instead.
    */
   @Deprecated public String chroma_location;
 
   /**
+   * Number of reference frames.
+   *
    * @deprecated Use {@link #getRefs()} instead.
    */
   @Deprecated public int refs;
 
   /**
+   * Whether the stream uses AVC format.
+   *
    * @deprecated Use {@link #getIsAvc()} instead.
    */
   @Deprecated public String is_avc;
 
   /**
+   * NAL unit length size.
+   *
    * @deprecated Use {@link #getNalLengthSize()} instead.
    */
   @Deprecated public String nal_length_size;
 
   /**
+   * Format-specific stream identifier.
+   *
    * @deprecated Use {@link #getId()} instead.
    */
   @Deprecated public String id;
 
   /**
+   * Real base frame rate of the stream.
+   *
    * @deprecated Use {@link #getRFrameRate()} instead.
    */
   @Deprecated public Fraction r_frame_rate;
 
   /**
+   * Average frame rate of the stream.
+   *
    * @deprecated Use {@link #getAvgFrameRate()} instead.
    */
   @Deprecated public Fraction avg_frame_rate;
 
   /**
+   * Stream time base.
+   *
    * @deprecated Use {@link #getTimeBase()} instead.
    */
   @Deprecated public Fraction time_base;
 
   /**
+   * Stream start presentation timestamp.
+   *
    * @deprecated Use {@link #getStartPts()} instead.
    */
   @Deprecated public long start_pts;
 
   /**
+   * Stream start time in seconds.
+   *
    * @deprecated Use {@link #getStartTime()} instead.
    */
   @Deprecated public double start_time;
 
   /**
+   * Stream duration in time base units.
+   *
    * @deprecated Use {@link #getDurationTs()} instead.
    */
   @Deprecated public long duration_ts;
 
   /**
+   * Stream duration in seconds.
+   *
    * @deprecated Use {@link #getDuration()} instead.
    */
   @Deprecated public double duration;
 
   /**
+   * Stream bit rate in bits per second.
+   *
    * @deprecated Use {@link #getBitRate()} instead.
    */
   @Deprecated public long bit_rate;
 
   /**
+   * Maximum stream bit rate in bits per second.
+   *
    * @deprecated Use {@link #getMaxBitRate()} instead.
    */
   @Deprecated public long max_bit_rate;
 
   /**
+   * Number of bits per raw sample.
+   *
    * @deprecated Use {@link #getBitsPerRawSample()} instead.
    */
   @Deprecated public int bits_per_raw_sample;
 
   /**
+   * Number of bits per sample.
+   *
    * @deprecated Use {@link #getBitsPerSample()} instead.
    */
   @Deprecated public int bits_per_sample;
 
   /**
+   * Number of frames in the stream.
+   *
    * @deprecated Use {@link #getNbFrames()} instead.
    */
   @Deprecated public long nb_frames;
 
   /**
+   * Audio sample format.
+   *
    * @deprecated Use {@link #getSampleFmt()} instead.
    */
   @Deprecated public String sample_fmt;
 
   /**
+   * Audio sample rate in Hz.
+   *
    * @deprecated Use {@link #getSampleRate()} instead.
    */
   @Deprecated public int sample_rate;
 
   /**
+   * Number of audio channels.
+   *
    * @deprecated Use {@link #getChannels()} instead.
    */
   @Deprecated public int channels;
 
   /**
+   * Audio channel layout.
+   *
    * @deprecated Use {@link #getChannelLayout()} instead.
    */
   @Deprecated public String channel_layout;
 
   /**
+   * Video color range.
+   *
    * @deprecated Use {@link #getColorRange()} instead.
    */
   @Deprecated public String color_range;
 
   /**
+   * Video color space.
+   *
    * @deprecated Use {@link #getColorSpace()} instead.
    */
   @Deprecated public String color_space;
 
   /**
+   * Video color transfer characteristics.
+   *
    * @deprecated Use {@link #getColorTransfer()} instead.
    */
   @Deprecated public String color_transfer;
 
   /**
+   * Video color primaries.
+   *
    * @deprecated Use {@link #getColorPrimaries()} instead.
    */
   @Deprecated public String color_primaries;
 
   /**
+   * Stream disposition flags.
+   *
    * @deprecated Use {@link #getDisposition()} instead.
    */
   @Deprecated public FFmpegDisposition disposition;
 
   // TODO: Make Map immutable
   /**
+   * Stream metadata tags.
+   *
    * @deprecated Use {@link #getTags()} instead.
    */
   @Deprecated public Map<String, String> tags;
 
   // TODO: Convert array to immutable List
   /**
+   * Side data entries associated with this stream.
+   *
    * @deprecated Use {@link #getSideDataList()} instead.
    */
   @Deprecated public SideData[] side_data_list;
@@ -407,16 +493,22 @@ public class FFmpegStream {
   /** Represents side data associated with an FFprobe stream. */
   public static class SideData {
     /**
+     * Type of side data.
+     *
      * @deprecated Use {@link #getSideDataType()} instead.
      */
     @Deprecated public String side_data_type;
 
     /**
+     * Display matrix string.
+     *
      * @deprecated Use {@link #getDisplaymatrix()} instead.
      */
     @Deprecated public String displaymatrix;
 
     /**
+     * Display rotation in degrees.
+     *
      * @deprecated Use {@link #getRotation()} instead.
      */
     @Deprecated public int rotation;

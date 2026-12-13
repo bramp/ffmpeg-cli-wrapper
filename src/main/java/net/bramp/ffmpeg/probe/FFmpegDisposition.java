@@ -7,6 +7,8 @@ import net.bramp.ffmpeg.adapter.BooleanTypeAdapter;
 /** Represents the AV_DISPOSITION_* fields. */
 public class FFmpegDisposition {
   /**
+   * Whether this stream is the default stream.
+   *
    * @deprecated Use {@link #isDefault()} instead.
    */
   @Deprecated
@@ -15,6 +17,8 @@ public class FFmpegDisposition {
   public boolean _default;
 
   /**
+   * Whether this stream is a dub.
+   *
    * @deprecated Use {@link #isDub()} instead.
    */
   @Deprecated
@@ -22,6 +26,8 @@ public class FFmpegDisposition {
   public boolean dub;
 
   /**
+   * Whether this stream is in the original language.
+   *
    * @deprecated Use {@link #isOriginal()} instead.
    */
   @Deprecated
@@ -29,6 +35,8 @@ public class FFmpegDisposition {
   public boolean original;
 
   /**
+   * Whether this stream is a commentary track.
+   *
    * @deprecated Use {@link #isComment()} instead.
    */
   @Deprecated
@@ -36,6 +44,8 @@ public class FFmpegDisposition {
   public boolean comment;
 
   /**
+   * Whether this stream contains lyrics.
+   *
    * @deprecated Use {@link #isLyrics()} instead.
    */
   @Deprecated
@@ -43,6 +53,8 @@ public class FFmpegDisposition {
   public boolean lyrics;
 
   /**
+   * Whether this stream is a karaoke track.
+   *
    * @deprecated Use {@link #isKaraoke()} instead.
    */
   @Deprecated
@@ -50,6 +62,8 @@ public class FFmpegDisposition {
   public boolean karaoke;
 
   /**
+   * Whether this stream is forced.
+   *
    * @deprecated Use {@link #isForced()} instead.
    */
   @Deprecated
@@ -57,6 +71,8 @@ public class FFmpegDisposition {
   public boolean forced;
 
   /**
+   * Whether this stream is intended for the hearing impaired.
+   *
    * @deprecated Use {@link #isHearingImpaired()} instead.
    */
   @Deprecated
@@ -64,6 +80,8 @@ public class FFmpegDisposition {
   public boolean hearing_impaired;
 
   /**
+   * Whether this stream is intended for the visually impaired.
+   *
    * @deprecated Use {@link #isVisualImpaired()} instead.
    */
   @Deprecated
@@ -71,6 +89,8 @@ public class FFmpegDisposition {
   public boolean visual_impaired;
 
   /**
+   * Whether this stream contains clean effects without dialogue.
+   *
    * @deprecated Use {@link #isCleanEffects()} instead.
    */
   @Deprecated
@@ -78,6 +98,8 @@ public class FFmpegDisposition {
   public boolean clean_effects;
 
   /**
+   * Whether this stream is an attached picture (such as album art).
+   *
    * @deprecated Use {@link #isAttachedPic()} instead.
    */
   @Deprecated
@@ -85,6 +107,8 @@ public class FFmpegDisposition {
   public boolean attached_pic;
 
   /**
+   * Whether this stream contains timed thumbnails.
+   *
    * @deprecated Use {@link #isTimedThumbnails()} instead.
    */
   @Deprecated
@@ -92,6 +116,8 @@ public class FFmpegDisposition {
   public boolean timed_thumbnails;
 
   /**
+   * Whether this stream is non-diegetic audio.
+   *
    * @deprecated Use {@link #isNonDiegetic()} instead.
    */
   @Deprecated
@@ -99,6 +125,8 @@ public class FFmpegDisposition {
   public boolean non_diegetic;
 
   /**
+   * Whether this stream contains captions.
+   *
    * @deprecated Use {@link #isCaptions()} instead.
    */
   @Deprecated
@@ -106,6 +134,8 @@ public class FFmpegDisposition {
   public boolean captions;
 
   /**
+   * Whether this stream contains audio descriptions.
+   *
    * @deprecated Use {@link #isDescriptions()} instead.
    */
   @Deprecated
@@ -113,6 +143,8 @@ public class FFmpegDisposition {
   public boolean descriptions;
 
   /**
+   * Whether this stream contains metadata.
+   *
    * @deprecated Use {@link #isMetadata()} instead.
    */
   @Deprecated
@@ -120,6 +152,8 @@ public class FFmpegDisposition {
   public boolean metadata;
 
   /**
+   * Whether this stream depends on another stream.
+   *
    * @deprecated Use {@link #isDependent()} instead.
    */
   @Deprecated
@@ -127,6 +161,8 @@ public class FFmpegDisposition {
   public boolean dependent;
 
   /**
+   * Whether this stream is a still image.
+   *
    * @deprecated Use {@link #isStillImage()} instead.
    */
   @Deprecated
