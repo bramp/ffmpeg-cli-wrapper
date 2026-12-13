@@ -11,6 +11,8 @@ import static org.mockito.Mockito.*;
 
 import com.google.common.collect.ImmutableList;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.List;
 import net.bramp.ffmpeg.builder.FFprobeBuilder;
 import net.bramp.ffmpeg.fixtures.Samples;
@@ -83,6 +85,36 @@ public class FFprobeTest {
   }
 
   @Test
+  public void testPublicProbeFieldsAreDeprecated() {
+    List<Class<?>> probeClasses =
+        List.of(
+            FFmpegChapter.class,
+            FFmpegChapterTag.class,
+            FFmpegDisposition.class,
+            FFmpegError.class,
+            FFmpegFormat.class,
+            FFmpegFrame.class,
+            FFmpegPacket.class,
+            FFmpegProbeResult.class,
+            FFmpegStream.class,
+            FFmpegStream.SideData.class);
+    int publicFieldCount = 0;
+    for (Class<?> probeClass : probeClasses) {
+      for (Field field : probeClass.getDeclaredFields()) {
+        int modifiers = field.getModifiers();
+        if (Modifier.isPublic(modifiers) && !Modifier.isStatic(modifiers)) {
+          publicFieldCount++;
+          assertTrue(
+              probeClass.getName() + "." + field.getName() + " should be deprecated",
+              field.isAnnotationPresent(Deprecated.class));
+        }
+      }
+    }
+    assertEquals("Public instance fields on probe classes", 118, publicFieldCount);
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
   public void testGetPacketsAndFrames() {
     FFmpegProbeResult result = new FFmpegProbeResult();
     assertTrue(result.getPacketsAndFrames().isEmpty());
@@ -111,11 +143,11 @@ public class FFprobeTest {
 
     // Only a quick sanity check until we do something better
     assertThat(info.getStreams(), hasSize(2));
-    assertThat(info.getStreams().get(0).codec_type, is(CodecType.VIDEO));
-    assertThat(info.getStreams().get(1).codec_type, is(CodecType.AUDIO));
+    assertThat(info.getStreams().get(0).getCodecType(), is(CodecType.VIDEO));
+    assertThat(info.getStreams().get(1).getCodecType(), is(CodecType.AUDIO));
 
-    assertThat(info.getStreams().get(1).channels, is(6));
-    assertThat(info.getStreams().get(1).sample_rate, is(48_000));
+    assertThat(info.getStreams().get(1).getChannels(), is(6));
+    assertThat(info.getStreams().get(1).getSampleRate(), is(48_000));
 
     assertThat(info.getChapters().isEmpty(), is(true));
     // System.out.println(FFmpegUtils.getGson().toJson(info));
@@ -128,20 +160,20 @@ public class FFprobeTest {
     assertThat(info.getChapters().size(), is(24));
 
     FFmpegChapter firstChapter = info.getChapters().get(0);
-    assertThat(firstChapter.time_base, is("1/44100"));
-    assertThat(firstChapter.start, is(0L));
-    assertThat(firstChapter.start_time, is("0.000000"));
-    assertThat(firstChapter.end, is(11951309L));
-    assertThat(firstChapter.end_time, is("271.004739"));
-    assertThat(firstChapter.getTags().title, is("01 - Sammy Jay Makes a Fuss"));
+    assertThat(firstChapter.getTimeBase(), is("1/44100"));
+    assertThat(firstChapter.getStart(), is(0L));
+    assertThat(firstChapter.getStartTime(), is("0.000000"));
+    assertThat(firstChapter.getEnd(), is(11951309L));
+    assertThat(firstChapter.getEndTime(), is("271.004739"));
+    assertThat(firstChapter.getTags().getTitle(), is("01 - Sammy Jay Makes a Fuss"));
 
     FFmpegChapter lastChapter = info.getChapters().get(info.getChapters().size() - 1);
-    assertThat(lastChapter.time_base, is("1/44100"));
-    assertThat(lastChapter.start, is(237875790L));
-    assertThat(lastChapter.start_time, is("5394.008844"));
-    assertThat(lastChapter.end, is(248628224L));
-    assertThat(lastChapter.end_time, is("5637.828209"));
-    assertThat(lastChapter.getTags().title, is("24 - Chatterer Has His Turn to Laugh"));
+    assertThat(lastChapter.getTimeBase(), is("1/44100"));
+    assertThat(lastChapter.getStart(), is(237875790L));
+    assertThat(lastChapter.getStartTime(), is("5394.008844"));
+    assertThat(lastChapter.getEnd(), is(248628224L));
+    assertThat(lastChapter.getEndTime(), is("5637.828209"));
+    assertThat(lastChapter.getTags().getTitle(), is("24 - Chatterer Has His Turn to Laugh"));
   }
 
   @Test
@@ -157,43 +189,43 @@ public class FFprobeTest {
     assertThat(info.getPackets().size(), is(381));
 
     FFmpegPacket firstPacket = info.getPackets().get(0);
-    assertThat(firstPacket.codec_type, is(CodecType.AUDIO));
-    assertThat(firstPacket.stream_index, is(1));
-    assertThat(firstPacket.pts, is(0L));
-    assertThat(firstPacket.pts_time, is(0.0));
-    assertThat(firstPacket.dts, is(0L));
-    assertThat(firstPacket.dts_time, is(0.0));
-    assertThat(firstPacket.duration, is(1024L));
-    assertThat(firstPacket.duration_time, is(0.021333F));
-    assertThat(firstPacket.size, is("967"));
-    assertThat(firstPacket.pos, is("4261"));
-    assertThat(firstPacket.flags, is("K_"));
+    assertThat(firstPacket.getCodecType(), is(CodecType.AUDIO));
+    assertThat(firstPacket.getStreamIndex(), is(1));
+    assertThat(firstPacket.getPts(), is(0L));
+    assertThat(firstPacket.getPtsTime(), is(0.0));
+    assertThat(firstPacket.getDts(), is(0L));
+    assertThat(firstPacket.getDtsTime(), is(0.0));
+    assertThat(firstPacket.getDuration(), is(1024L));
+    assertThat(firstPacket.getDurationTime(), is(0.021333F));
+    assertThat(firstPacket.getSize(), is("967"));
+    assertThat(firstPacket.getPos(), is("4261"));
+    assertThat(firstPacket.getFlags(), is("K_"));
 
     FFmpegPacket secondPacket = info.getPackets().get(1);
-    assertThat(secondPacket.codec_type, is(CodecType.VIDEO));
-    assertThat(secondPacket.stream_index, is(0));
-    assertThat(secondPacket.pts, is(0L));
-    assertThat(secondPacket.pts_time, is(0.0));
-    assertThat(secondPacket.dts, is(0L));
-    assertThat(secondPacket.dts_time, is(0.0));
-    assertThat(secondPacket.duration, is(512L));
-    assertThat(secondPacket.duration_time, is(0.04F));
-    assertThat(secondPacket.size, is("105222"));
-    assertThat(secondPacket.pos, is("5228"));
-    assertThat(secondPacket.flags, is("K_"));
+    assertThat(secondPacket.getCodecType(), is(CodecType.VIDEO));
+    assertThat(secondPacket.getStreamIndex(), is(0));
+    assertThat(secondPacket.getPts(), is(0L));
+    assertThat(secondPacket.getPtsTime(), is(0.0));
+    assertThat(secondPacket.getDts(), is(0L));
+    assertThat(secondPacket.getDtsTime(), is(0.0));
+    assertThat(secondPacket.getDuration(), is(512L));
+    assertThat(secondPacket.getDurationTime(), is(0.04F));
+    assertThat(secondPacket.getSize(), is("105222"));
+    assertThat(secondPacket.getPos(), is("5228"));
+    assertThat(secondPacket.getFlags(), is("K_"));
 
     FFmpegPacket lastPacket = info.getPackets().get(info.getPackets().size() - 1);
-    assertThat(lastPacket.codec_type, is(CodecType.AUDIO));
-    assertThat(lastPacket.stream_index, is(1));
-    assertThat(lastPacket.pts, is(253952L));
-    assertThat(lastPacket.pts_time, is(5.290667));
-    assertThat(lastPacket.dts, is(253952L));
-    assertThat(lastPacket.dts_time, is(5.290667));
-    assertThat(lastPacket.duration, is(1024L));
-    assertThat(lastPacket.duration_time, is(0.021333F));
-    assertThat(lastPacket.size, is("1111"));
-    assertThat(lastPacket.pos, is("1054609"));
-    assertThat(lastPacket.flags, is("K_"));
+    assertThat(lastPacket.getCodecType(), is(CodecType.AUDIO));
+    assertThat(lastPacket.getStreamIndex(), is(1));
+    assertThat(lastPacket.getPts(), is(253952L));
+    assertThat(lastPacket.getPtsTime(), is(5.290667));
+    assertThat(lastPacket.getDts(), is(253952L));
+    assertThat(lastPacket.getDtsTime(), is(5.290667));
+    assertThat(lastPacket.getDuration(), is(1024L));
+    assertThat(lastPacket.getDurationTime(), is(0.021333F));
+    assertThat(lastPacket.getSize(), is("1111"));
+    assertThat(lastPacket.getPos(), is("1054609"));
+    assertThat(lastPacket.getFlags(), is("K_"));
   }
 
   @Test
@@ -209,41 +241,41 @@ public class FFprobeTest {
     assertThat(info.getFrames().size(), is(381));
 
     FFmpegFrame firstFrame = info.getFrames().get(0);
-    assertThat(firstFrame.stream_index, is(1));
-    assertThat(firstFrame.key_frame, is(1));
-    assertThat(firstFrame.pkt_pts, is(0L));
-    assertThat(firstFrame.pkt_pts_time, is(0.0));
-    assertThat(firstFrame.pkt_dts, is(0L));
-    assertThat(firstFrame.pkt_dts_time, is(0.0));
-    assertThat(firstFrame.best_effort_timestamp, is(0L));
-    assertThat(firstFrame.best_effort_timestamp_time, is(0.0F));
-    assertThat(firstFrame.pkt_duration, is(1024L));
-    assertThat(firstFrame.pkt_duration_time, is(0.021333F));
-    assertThat(firstFrame.pkt_pos, is(4261L));
-    assertThat(firstFrame.pkt_size, is(967L));
-    assertThat(firstFrame.sample_fmt, is("fltp"));
-    assertThat(firstFrame.nb_samples, is(1024));
-    assertThat(firstFrame.channels, is(6));
-    assertThat(firstFrame.channel_layout, is("5.1"));
+    assertThat(firstFrame.getStreamIndex(), is(1));
+    assertThat(firstFrame.getKeyFrame(), is(1));
+    assertThat(firstFrame.getPktPts(), is(0L));
+    assertThat(firstFrame.getPktPtsTime(), is(0.0));
+    assertThat(firstFrame.getPktDts(), is(0L));
+    assertThat(firstFrame.getPktDtsTime(), is(0.0));
+    assertThat(firstFrame.getBestEffortTimestamp(), is(0L));
+    assertThat(firstFrame.getBestEffortTimestampTime(), is(0.0F));
+    assertThat(firstFrame.getPktDuration(), is(1024L));
+    assertThat(firstFrame.getPktDurationTime(), is(0.021333F));
+    assertThat(firstFrame.getPktPos(), is(4261L));
+    assertThat(firstFrame.getPktSize(), is(967L));
+    assertThat(firstFrame.getSampleFmt(), is("fltp"));
+    assertThat(firstFrame.getNbSamples(), is(1024));
+    assertThat(firstFrame.getChannels(), is(6));
+    assertThat(firstFrame.getChannelLayout(), is("5.1"));
 
     FFmpegFrame secondFrame = info.getFrames().get(1);
-    assertThat(secondFrame.media_type, is(CodecType.VIDEO));
-    assertThat(secondFrame.stream_index, is(0));
-    assertThat(secondFrame.key_frame, is(1));
-    assertThat(secondFrame.pkt_pts, is(0L));
-    assertThat(secondFrame.pkt_pts_time, is(0.0));
-    assertThat(secondFrame.pkt_dts, is(0L));
-    assertThat(secondFrame.pkt_dts_time, is(0.0));
-    assertThat(secondFrame.best_effort_timestamp, is(0L));
-    assertThat(secondFrame.best_effort_timestamp_time, is(0.0F));
-    assertThat(secondFrame.pkt_duration, is(512L));
-    assertThat(secondFrame.pkt_duration_time, is(0.04F));
-    assertThat(secondFrame.pkt_pos, is(5228L));
-    assertThat(secondFrame.pkt_size, is(105222L));
-    assertThat(secondFrame.sample_fmt, new IsNull<>());
-    assertThat(secondFrame.nb_samples, is(0));
-    assertThat(secondFrame.channels, is(0));
-    assertThat(secondFrame.channel_layout, new IsNull<>());
+    assertThat(secondFrame.getMediaType(), is(CodecType.VIDEO));
+    assertThat(secondFrame.getStreamIndex(), is(0));
+    assertThat(secondFrame.getKeyFrame(), is(1));
+    assertThat(secondFrame.getPktPts(), is(0L));
+    assertThat(secondFrame.getPktPtsTime(), is(0.0));
+    assertThat(secondFrame.getPktDts(), is(0L));
+    assertThat(secondFrame.getPktDtsTime(), is(0.0));
+    assertThat(secondFrame.getBestEffortTimestamp(), is(0L));
+    assertThat(secondFrame.getBestEffortTimestampTime(), is(0.0F));
+    assertThat(secondFrame.getPktDuration(), is(512L));
+    assertThat(secondFrame.getPktDurationTime(), is(0.04F));
+    assertThat(secondFrame.getPktPos(), is(5228L));
+    assertThat(secondFrame.getPktSize(), is(105222L));
+    assertThat(secondFrame.getSampleFmt(), new IsNull<>());
+    assertThat(secondFrame.getNbSamples(), is(0));
+    assertThat(secondFrame.getChannels(), is(0));
+    assertThat(secondFrame.getChannelLayout(), new IsNull<>());
 
     FFmpegFrame lastFrame = info.getFrames().get(info.getFrames().size() - 1);
     assertLastFrame(lastFrame);
@@ -264,103 +296,103 @@ public class FFprobeTest {
     assertThat(info.getFrames().size(), is(381));
 
     FFmpegPacket firstPacket = info.getPackets().get(0);
-    assertThat(firstPacket.codec_type, is(CodecType.AUDIO));
-    assertThat(firstPacket.stream_index, is(1));
-    assertThat(firstPacket.pts, is(0L));
-    assertThat(firstPacket.pts_time, is(0.0));
-    assertThat(firstPacket.dts, is(0L));
-    assertThat(firstPacket.dts_time, is(0.0));
-    assertThat(firstPacket.duration, is(1024L));
-    assertThat(firstPacket.duration_time, is(0.021333F));
-    assertThat(firstPacket.size, is("967"));
-    assertThat(firstPacket.pos, is("4261"));
-    assertThat(firstPacket.flags, is("K_"));
+    assertThat(firstPacket.getCodecType(), is(CodecType.AUDIO));
+    assertThat(firstPacket.getStreamIndex(), is(1));
+    assertThat(firstPacket.getPts(), is(0L));
+    assertThat(firstPacket.getPtsTime(), is(0.0));
+    assertThat(firstPacket.getDts(), is(0L));
+    assertThat(firstPacket.getDtsTime(), is(0.0));
+    assertThat(firstPacket.getDuration(), is(1024L));
+    assertThat(firstPacket.getDurationTime(), is(0.021333F));
+    assertThat(firstPacket.getSize(), is("967"));
+    assertThat(firstPacket.getPos(), is("4261"));
+    assertThat(firstPacket.getFlags(), is("K_"));
 
     FFmpegPacket secondPacket = info.getPackets().get(1);
-    assertThat(secondPacket.codec_type, is(CodecType.VIDEO));
-    assertThat(secondPacket.stream_index, is(0));
-    assertThat(secondPacket.pts, is(0L));
-    assertThat(secondPacket.pts_time, is(0.0));
-    assertThat(secondPacket.dts, is(0L));
-    assertThat(secondPacket.dts_time, is(0.0));
-    assertThat(secondPacket.duration, is(512L));
-    assertThat(secondPacket.duration_time, is(0.04F));
-    assertThat(secondPacket.size, is("105222"));
-    assertThat(secondPacket.pos, is("5228"));
-    assertThat(secondPacket.flags, is("K_"));
+    assertThat(secondPacket.getCodecType(), is(CodecType.VIDEO));
+    assertThat(secondPacket.getStreamIndex(), is(0));
+    assertThat(secondPacket.getPts(), is(0L));
+    assertThat(secondPacket.getPtsTime(), is(0.0));
+    assertThat(secondPacket.getDts(), is(0L));
+    assertThat(secondPacket.getDtsTime(), is(0.0));
+    assertThat(secondPacket.getDuration(), is(512L));
+    assertThat(secondPacket.getDurationTime(), is(0.04F));
+    assertThat(secondPacket.getSize(), is("105222"));
+    assertThat(secondPacket.getPos(), is("5228"));
+    assertThat(secondPacket.getFlags(), is("K_"));
 
     FFmpegPacket lastPacket = info.getPackets().get(info.getPackets().size() - 1);
-    assertThat(lastPacket.codec_type, is(CodecType.AUDIO));
-    assertThat(lastPacket.stream_index, is(1));
-    assertThat(lastPacket.pts, is(253952L));
-    assertThat(lastPacket.pts_time, is(5.290667));
-    assertThat(lastPacket.dts, is(253952L));
-    assertThat(lastPacket.dts_time, is(5.290667));
-    assertThat(lastPacket.duration, is(1024L));
-    assertThat(lastPacket.duration_time, is(0.021333F));
-    assertThat(lastPacket.size, is("1111"));
-    assertThat(lastPacket.pos, is("1054609"));
-    assertThat(lastPacket.flags, is("K_"));
+    assertThat(lastPacket.getCodecType(), is(CodecType.AUDIO));
+    assertThat(lastPacket.getStreamIndex(), is(1));
+    assertThat(lastPacket.getPts(), is(253952L));
+    assertThat(lastPacket.getPtsTime(), is(5.290667));
+    assertThat(lastPacket.getDts(), is(253952L));
+    assertThat(lastPacket.getDtsTime(), is(5.290667));
+    assertThat(lastPacket.getDuration(), is(1024L));
+    assertThat(lastPacket.getDurationTime(), is(0.021333F));
+    assertThat(lastPacket.getSize(), is("1111"));
+    assertThat(lastPacket.getPos(), is("1054609"));
+    assertThat(lastPacket.getFlags(), is("K_"));
 
     FFmpegFrame firstFrame = info.getFrames().get(0);
-    assertThat(firstFrame.stream_index, is(1));
-    assertThat(firstFrame.key_frame, is(1));
-    assertThat(firstFrame.pkt_pts, is(0L));
-    assertThat(firstFrame.pkt_pts_time, is(0.0));
-    assertThat(firstFrame.pkt_dts, is(0L));
-    assertThat(firstFrame.pkt_dts_time, is(0.0));
-    assertThat(firstFrame.best_effort_timestamp, is(0L));
-    assertThat(firstFrame.best_effort_timestamp_time, is(0.0F));
-    assertThat(firstFrame.pkt_duration, is(1024L));
-    assertThat(firstFrame.pkt_duration_time, is(0.021333F));
-    assertThat(firstFrame.pkt_pos, is(4261L));
-    assertThat(firstFrame.pkt_size, is(967L));
-    assertThat(firstFrame.sample_fmt, is("fltp"));
-    assertThat(firstFrame.nb_samples, is(1024));
-    assertThat(firstFrame.channels, is(6));
-    assertThat(firstFrame.channel_layout, is("5.1"));
+    assertThat(firstFrame.getStreamIndex(), is(1));
+    assertThat(firstFrame.getKeyFrame(), is(1));
+    assertThat(firstFrame.getPktPts(), is(0L));
+    assertThat(firstFrame.getPktPtsTime(), is(0.0));
+    assertThat(firstFrame.getPktDts(), is(0L));
+    assertThat(firstFrame.getPktDtsTime(), is(0.0));
+    assertThat(firstFrame.getBestEffortTimestamp(), is(0L));
+    assertThat(firstFrame.getBestEffortTimestampTime(), is(0.0F));
+    assertThat(firstFrame.getPktDuration(), is(1024L));
+    assertThat(firstFrame.getPktDurationTime(), is(0.021333F));
+    assertThat(firstFrame.getPktPos(), is(4261L));
+    assertThat(firstFrame.getPktSize(), is(967L));
+    assertThat(firstFrame.getSampleFmt(), is("fltp"));
+    assertThat(firstFrame.getNbSamples(), is(1024));
+    assertThat(firstFrame.getChannels(), is(6));
+    assertThat(firstFrame.getChannelLayout(), is("5.1"));
 
     FFmpegFrame secondFrame = info.getFrames().get(1);
-    assertThat(secondFrame.media_type, is(CodecType.VIDEO));
-    assertThat(secondFrame.stream_index, is(0));
-    assertThat(secondFrame.key_frame, is(1));
-    assertThat(secondFrame.pkt_pts, is(0L));
-    assertThat(secondFrame.pkt_pts_time, is(0.0));
-    assertThat(secondFrame.pkt_dts, is(0L));
-    assertThat(secondFrame.pkt_dts_time, is(0.0));
-    assertThat(secondFrame.best_effort_timestamp, is(0L));
-    assertThat(secondFrame.best_effort_timestamp_time, is(0.0F));
-    assertThat(secondFrame.pkt_duration, is(512L));
-    assertThat(secondFrame.pkt_duration_time, is(0.04F));
-    assertThat(secondFrame.pkt_pos, is(5228L));
-    assertThat(secondFrame.pkt_size, is(105222L));
-    assertThat(secondFrame.sample_fmt, new IsNull<>());
-    assertThat(secondFrame.nb_samples, is(0));
-    assertThat(secondFrame.channels, is(0));
-    assertThat(secondFrame.channel_layout, new IsNull<>());
+    assertThat(secondFrame.getMediaType(), is(CodecType.VIDEO));
+    assertThat(secondFrame.getStreamIndex(), is(0));
+    assertThat(secondFrame.getKeyFrame(), is(1));
+    assertThat(secondFrame.getPktPts(), is(0L));
+    assertThat(secondFrame.getPktPtsTime(), is(0.0));
+    assertThat(secondFrame.getPktDts(), is(0L));
+    assertThat(secondFrame.getPktDtsTime(), is(0.0));
+    assertThat(secondFrame.getBestEffortTimestamp(), is(0L));
+    assertThat(secondFrame.getBestEffortTimestampTime(), is(0.0F));
+    assertThat(secondFrame.getPktDuration(), is(512L));
+    assertThat(secondFrame.getPktDurationTime(), is(0.04F));
+    assertThat(secondFrame.getPktPos(), is(5228L));
+    assertThat(secondFrame.getPktSize(), is(105222L));
+    assertThat(secondFrame.getSampleFmt(), new IsNull<>());
+    assertThat(secondFrame.getNbSamples(), is(0));
+    assertThat(secondFrame.getChannels(), is(0));
+    assertThat(secondFrame.getChannelLayout(), new IsNull<>());
 
     FFmpegFrame lastFrame = info.getFrames().get(info.getFrames().size() - 1);
     assertLastFrame(lastFrame);
   }
 
   private void assertLastFrame(FFmpegFrame actual) {
-    assertThat(actual.media_type, is(CodecType.AUDIO));
-    assertThat(actual.stream_index, is(1));
-    assertThat(actual.key_frame, is(1));
-    assertThat(actual.pkt_pts, is(253952L));
-    assertThat(actual.pkt_pts_time, is(5.290667));
-    assertThat(actual.pkt_dts, is(253952L));
-    assertThat(actual.pkt_dts_time, is(5.290667));
-    assertThat(actual.best_effort_timestamp, is(253952L));
-    assertThat(actual.best_effort_timestamp_time, is(5.290667F));
-    assertThat(actual.pkt_duration, is(1024L));
-    assertThat(actual.pkt_duration_time, is(0.021333F));
-    assertThat(actual.pkt_pos, is(1054609L));
-    assertThat(actual.pkt_size, is(1111L));
-    assertThat(actual.sample_fmt, is("fltp"));
-    assertThat(actual.nb_samples, is(1024));
-    assertThat(actual.channels, is(6));
-    assertThat(actual.channel_layout, is("5.1"));
+    assertThat(actual.getMediaType(), is(CodecType.AUDIO));
+    assertThat(actual.getStreamIndex(), is(1));
+    assertThat(actual.getKeyFrame(), is(1));
+    assertThat(actual.getPktPts(), is(253952L));
+    assertThat(actual.getPktPtsTime(), is(5.290667));
+    assertThat(actual.getPktDts(), is(253952L));
+    assertThat(actual.getPktDtsTime(), is(5.290667));
+    assertThat(actual.getBestEffortTimestamp(), is(253952L));
+    assertThat(actual.getBestEffortTimestampTime(), is(5.290667F));
+    assertThat(actual.getPktDuration(), is(1024L));
+    assertThat(actual.getPktDurationTime(), is(0.021333F));
+    assertThat(actual.getPktPos(), is(1054609L));
+    assertThat(actual.getPktSize(), is(1111L));
+    assertThat(actual.getSampleFmt(), is("fltp"));
+    assertThat(actual.getNbSamples(), is(1024));
+    assertThat(actual.getChannels(), is(6));
+    assertThat(actual.getChannelLayout(), is("5.1"));
   }
 
   @Test
@@ -370,15 +402,15 @@ public class FFprobeTest {
 
     // Only a quick sanity check until we do something better
     assertThat(info.getStreams(), hasSize(2));
-    assertThat(info.getStreams().get(0).codec_type, is(CodecType.VIDEO));
-    assertThat(info.getStreams().get(1).codec_type, is(CodecType.AUDIO));
+    assertThat(info.getStreams().get(0).getCodecType(), is(CodecType.VIDEO));
+    assertThat(info.getStreams().get(1).getCodecType(), is(CodecType.AUDIO));
 
-    assertThat(info.getStreams().get(1).channels, is(2));
-    assertThat(info.getStreams().get(1).sample_rate, is(48_000));
+    assertThat(info.getStreams().get(1).getChannels(), is(2));
+    assertThat(info.getStreams().get(1).getSampleRate(), is(48_000));
 
     // Test a UTF-8 name
     assertThat(
-        info.getFormat().filename,
+        info.getFormat().getFilename(),
         is("c:\\Users\\Bob\\Always On My Mind [Program Only] - Adelén.mp4"));
 
     // System.out.println(FFmpegUtils.getGson().toJson(info));
@@ -390,7 +422,7 @@ public class FFprobeTest {
     assertFalse(info.hasError());
 
     // Check edge case with a time larger than an integer
-    assertThat(info.getStreams().get(0).start_pts, is(8570867078L));
+    assertThat(info.getStreams().get(0).getStartPts(), is(8570867078L));
   }
 
   @Test
@@ -399,12 +431,13 @@ public class FFprobeTest {
     FFmpegProbeResult info = ffprobe.probe(Samples.divide_by_zero);
     assertFalse(info.hasError());
 
-    assertThat(info.getStreams().get(1).codec_time_base, is(Fraction.ZERO));
+    assertThat(info.getStreams().get(1).getCodecTimeBase(), is(Fraction.ZERO));
 
     // System.out.println(FFmpegUtils.getGson().toJson(info));
   }
 
   @Test
+  @SuppressWarnings("deprecation")
   public void shouldThrowOnErrorWithFFmpegProbeResult() {
     Mockito.doReturn(1).when(mockProcess).exitValue();
 
@@ -455,20 +488,20 @@ public class FFprobeTest {
     // Check edge case with a time larger than an integer
     assertThat(info.getStreams().get(0).getSideDataList().size(), is(1));
     assertThat(
-        info.getStreams().get(0).getSideDataList().get(0).side_data_type, is("Display Matrix"));
+        info.getStreams().get(0).getSideDataList().get(0).getSideDataType(), is("Display Matrix"));
     assertThat(
-        info.getStreams().get(0).getSideDataList().get(0).displaymatrix,
+        info.getStreams().get(0).getSideDataList().get(0).getDisplaymatrix(),
         is(
             "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n"));
-    assertThat(info.getStreams().get(0).getSideDataList().get(0).rotation, is(90));
+    assertThat(info.getStreams().get(0).getSideDataList().get(0).getRotation(), is(90));
   }
 
   @Test
   public void testChaptersWithLongIds() throws IOException {
     FFmpegProbeResult info = ffprobe.probe(Samples.chapters_with_long_id);
 
-    assertThat(info.getChapters().get(0).id, is(6613449456311024506L));
-    assertThat(info.getChapters().get(1).id, is(-4433436293284298339L));
+    assertThat(info.getChapters().get(0).getId(), is(6613449456311024506L));
+    assertThat(info.getChapters().get(1).getId(), is(-4433436293284298339L));
   }
 
   @Test

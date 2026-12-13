@@ -2,13 +2,40 @@ package net.bramp.ffmpeg.probe;
 
 /** Represents a chapter entry in an FFprobe result. */
 public class FFmpegChapter {
-  public long id;
-  public String time_base;
-  public long start;
-  public String start_time;
-  public long end;
-  public String end_time;
-  public FFmpegChapterTag tags;
+  /**
+   * @deprecated Use {@link #getId()} instead.
+   */
+  @Deprecated public long id;
+
+  /**
+   * @deprecated Use {@link #getTimeBase()} instead.
+   */
+  @Deprecated public String time_base;
+
+  /**
+   * @deprecated Use {@link #getStart()} instead.
+   */
+  @Deprecated public long start;
+
+  /**
+   * @deprecated Use {@link #getStartTime()} instead.
+   */
+  @Deprecated public String start_time;
+
+  /**
+   * @deprecated Use {@link #getEnd()} instead.
+   */
+  @Deprecated public long end;
+
+  /**
+   * @deprecated Use {@link #getEndTime()} instead.
+   */
+  @Deprecated public String end_time;
+
+  /**
+   * @deprecated Use {@link #getTags()} instead.
+   */
+  @Deprecated public FFmpegChapterTag tags;
 
   public long getId() {
     return id;

@@ -4,17 +4,60 @@ import net.bramp.ffmpeg.shared.CodecType;
 
 /** Represents a demuxed packet from an FFprobe result. */
 public class FFmpegPacket implements FFmpegFrameOrPacket {
-  public CodecType codec_type;
-  public int stream_index;
-  public long pts;
-  public double pts_time;
-  public long dts;
-  public double dts_time;
-  public long duration;
-  public float duration_time;
-  public String size;
-  public String pos;
-  public String flags;
+  /**
+   * @deprecated Use {@link #getCodecType()} instead.
+   */
+  @Deprecated public CodecType codec_type;
+
+  /**
+   * @deprecated Use {@link #getStreamIndex()} instead.
+   */
+  @Deprecated public int stream_index;
+
+  /**
+   * @deprecated Use {@link #getPts()} instead.
+   */
+  @Deprecated public long pts;
+
+  /**
+   * @deprecated Use {@link #getPtsTime()} instead.
+   */
+  @Deprecated public double pts_time;
+
+  /**
+   * @deprecated Use {@link #getDts()} instead.
+   */
+  @Deprecated public long dts;
+
+  /**
+   * @deprecated Use {@link #getDtsTime()} instead.
+   */
+  @Deprecated public double dts_time;
+
+  /**
+   * @deprecated Use {@link #getDuration()} instead.
+   */
+  @Deprecated public long duration;
+
+  /**
+   * @deprecated Use {@link #getDurationTime()} instead.
+   */
+  @Deprecated public float duration_time;
+
+  /**
+   * @deprecated Use {@link #getSize()} instead.
+   */
+  @Deprecated public String size;
+
+  /**
+   * @deprecated Use {@link #getPos()} instead.
+   */
+  @Deprecated public String pos;
+
+  /**
+   * @deprecated Use {@link #getFlags()} instead.
+   */
+  @Deprecated public String flags;
 
   public CodecType getCodecType() {
     return codec_type;

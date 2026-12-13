@@ -10,65 +10,222 @@ import org.apache.commons.lang3.math.Fraction;
 
 /** Represents a media stream from an FFprobe result. */
 public class FFmpegStream {
-  public int index;
-  public String codec_name;
-  public String codec_long_name;
-  public String profile;
-  public CodecType codec_type;
-  public Fraction codec_time_base;
+  /**
+   * @deprecated Use {@link #getIndex()} instead.
+   */
+  @Deprecated public int index;
 
-  public String codec_tag_string;
-  public String codec_tag;
+  /**
+   * @deprecated Use {@link #getCodecName()} instead.
+   */
+  @Deprecated public String codec_name;
 
-  public int width;
-  public int height;
+  /**
+   * @deprecated Use {@link #getCodecLongName()} instead.
+   */
+  @Deprecated public String codec_long_name;
 
-  public int has_b_frames;
+  /**
+   * @deprecated Use {@link #getProfile()} instead.
+   */
+  @Deprecated public String profile;
 
-  public String sample_aspect_ratio; // TODO: Change to a Ratio/Fraction object
-  public String display_aspect_ratio;
+  /**
+   * @deprecated Use {@link #getCodecType()} instead.
+   */
+  @Deprecated public CodecType codec_type;
 
-  public String pix_fmt;
-  public int level;
-  public String chroma_location;
-  public int refs;
-  public String is_avc;
-  public String nal_length_size;
-  public String id;
-  public Fraction r_frame_rate;
-  public Fraction avg_frame_rate;
-  public Fraction time_base;
+  /**
+   * @deprecated Use {@link #getCodecTimeBase()} instead.
+   */
+  @Deprecated public Fraction codec_time_base;
 
-  public long start_pts;
-  public double start_time;
+  /**
+   * @deprecated Use {@link #getCodecTagString()} instead.
+   */
+  @Deprecated public String codec_tag_string;
 
-  public long duration_ts;
-  public double duration;
+  /**
+   * @deprecated Use {@link #getCodecTag()} instead.
+   */
+  @Deprecated public String codec_tag;
 
-  public long bit_rate;
-  public long max_bit_rate;
-  public int bits_per_raw_sample;
-  public int bits_per_sample;
+  /**
+   * @deprecated Use {@link #getWidth()} instead.
+   */
+  @Deprecated public int width;
 
-  public long nb_frames;
+  /**
+   * @deprecated Use {@link #getHeight()} instead.
+   */
+  @Deprecated public int height;
 
-  public String sample_fmt;
-  public int sample_rate;
-  public int channels;
-  public String channel_layout;
+  /**
+   * @deprecated Use {@link #getHasBFrames()} instead.
+   */
+  @Deprecated public int has_b_frames;
 
-  public String color_range;
-  public String color_space;
-  public String color_transfer;
-  public String color_primaries;
+  /**
+   * @deprecated Use {@link #getSampleAspectRatio()} instead.
+   */
+  @Deprecated public String sample_aspect_ratio; // TODO: Change to a Ratio/Fraction object
 
-  public FFmpegDisposition disposition;
+  /**
+   * @deprecated Use {@link #getDisplayAspectRatio()} instead.
+   */
+  @Deprecated public String display_aspect_ratio;
+
+  /**
+   * @deprecated Use {@link #getPixFmt()} instead.
+   */
+  @Deprecated public String pix_fmt;
+
+  /**
+   * @deprecated Use {@link #getLevel()} instead.
+   */
+  @Deprecated public int level;
+
+  /**
+   * @deprecated Use {@link #getChromaLocation()} instead.
+   */
+  @Deprecated public String chroma_location;
+
+  /**
+   * @deprecated Use {@link #getRefs()} instead.
+   */
+  @Deprecated public int refs;
+
+  /**
+   * @deprecated Use {@link #getIsAvc()} instead.
+   */
+  @Deprecated public String is_avc;
+
+  /**
+   * @deprecated Use {@link #getNalLengthSize()} instead.
+   */
+  @Deprecated public String nal_length_size;
+
+  /**
+   * @deprecated Use {@link #getId()} instead.
+   */
+  @Deprecated public String id;
+
+  /**
+   * @deprecated Use {@link #getRFrameRate()} instead.
+   */
+  @Deprecated public Fraction r_frame_rate;
+
+  /**
+   * @deprecated Use {@link #getAvgFrameRate()} instead.
+   */
+  @Deprecated public Fraction avg_frame_rate;
+
+  /**
+   * @deprecated Use {@link #getTimeBase()} instead.
+   */
+  @Deprecated public Fraction time_base;
+
+  /**
+   * @deprecated Use {@link #getStartPts()} instead.
+   */
+  @Deprecated public long start_pts;
+
+  /**
+   * @deprecated Use {@link #getStartTime()} instead.
+   */
+  @Deprecated public double start_time;
+
+  /**
+   * @deprecated Use {@link #getDurationTs()} instead.
+   */
+  @Deprecated public long duration_ts;
+
+  /**
+   * @deprecated Use {@link #getDuration()} instead.
+   */
+  @Deprecated public double duration;
+
+  /**
+   * @deprecated Use {@link #getBitRate()} instead.
+   */
+  @Deprecated public long bit_rate;
+
+  /**
+   * @deprecated Use {@link #getMaxBitRate()} instead.
+   */
+  @Deprecated public long max_bit_rate;
+
+  /**
+   * @deprecated Use {@link #getBitsPerRawSample()} instead.
+   */
+  @Deprecated public int bits_per_raw_sample;
+
+  /**
+   * @deprecated Use {@link #getBitsPerSample()} instead.
+   */
+  @Deprecated public int bits_per_sample;
+
+  /**
+   * @deprecated Use {@link #getNbFrames()} instead.
+   */
+  @Deprecated public long nb_frames;
+
+  /**
+   * @deprecated Use {@link #getSampleFmt()} instead.
+   */
+  @Deprecated public String sample_fmt;
+
+  /**
+   * @deprecated Use {@link #getSampleRate()} instead.
+   */
+  @Deprecated public int sample_rate;
+
+  /**
+   * @deprecated Use {@link #getChannels()} instead.
+   */
+  @Deprecated public int channels;
+
+  /**
+   * @deprecated Use {@link #getChannelLayout()} instead.
+   */
+  @Deprecated public String channel_layout;
+
+  /**
+   * @deprecated Use {@link #getColorRange()} instead.
+   */
+  @Deprecated public String color_range;
+
+  /**
+   * @deprecated Use {@link #getColorSpace()} instead.
+   */
+  @Deprecated public String color_space;
+
+  /**
+   * @deprecated Use {@link #getColorTransfer()} instead.
+   */
+  @Deprecated public String color_transfer;
+
+  /**
+   * @deprecated Use {@link #getColorPrimaries()} instead.
+   */
+  @Deprecated public String color_primaries;
+
+  /**
+   * @deprecated Use {@link #getDisposition()} instead.
+   */
+  @Deprecated public FFmpegDisposition disposition;
 
   // TODO: Make Map immutable
-  public Map<String, String> tags;
+  /**
+   * @deprecated Use {@link #getTags()} instead.
+   */
+  @Deprecated public Map<String, String> tags;
 
   // TODO: Convert array to immutable List
-  public SideData[] side_data_list;
+  /**
+   * @deprecated Use {@link #getSideDataList()} instead.
+   */
+  @Deprecated public SideData[] side_data_list;
 
   public int getIndex() {
     return index;
@@ -249,9 +406,20 @@ public class FFmpegStream {
 
   /** Represents side data associated with an FFprobe stream. */
   public static class SideData {
-    public String side_data_type;
-    public String displaymatrix;
-    public int rotation;
+    /**
+     * @deprecated Use {@link #getSideDataType()} instead.
+     */
+    @Deprecated public String side_data_type;
+
+    /**
+     * @deprecated Use {@link #getDisplaymatrix()} instead.
+     */
+    @Deprecated public String displaymatrix;
+
+    /**
+     * @deprecated Use {@link #getRotation()} instead.
+     */
+    @Deprecated public int rotation;
 
     public String getSideDataType() {
       return side_data_type;

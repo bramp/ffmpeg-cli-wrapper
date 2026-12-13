@@ -5,27 +5,67 @@ import java.util.Map;
 
 /** Represents the format information from an FFprobe result. */
 public class FFmpegFormat {
-  public String filename;
-  public int nb_streams;
-  public int nb_programs;
+  /**
+   * @deprecated Use {@link #getFilename()} instead.
+   */
+  @Deprecated public String filename;
 
-  public String format_name;
-  public String format_long_name;
-  public double start_time;
+  /**
+   * @deprecated Use {@link #getNbStreams()} instead.
+   */
+  @Deprecated public int nb_streams;
+
+  /**
+   * @deprecated Use {@link #getNbPrograms()} instead.
+   */
+  @Deprecated public int nb_programs;
+
+  /**
+   * @deprecated Use {@link #getFormatName()} instead.
+   */
+  @Deprecated public String format_name;
+
+  /**
+   * @deprecated Use {@link #getFormatLongName()} instead.
+   */
+  @Deprecated public String format_long_name;
+
+  /**
+   * @deprecated Use {@link #getStartTime()} instead.
+   */
+  @Deprecated public double start_time;
 
   // TODO: Change this to java.time.Duration
-  /** Duration in seconds. */
-  public double duration;
+  /**
+   * Duration in seconds.
+   *
+   * @deprecated Use {@link #getDuration()} instead.
+   */
+  @Deprecated public double duration;
 
-  /** File size in bytes. */
-  public long size;
+  /**
+   * File size in bytes.
+   *
+   * @deprecated Use {@link #getSize()} instead.
+   */
+  @Deprecated public long size;
 
-  /** Bitrate. */
-  public long bit_rate;
+  /**
+   * Bitrate.
+   *
+   * @deprecated Use {@link #getBitRate()} instead.
+   */
+  @Deprecated public long bit_rate;
 
-  public int probe_score;
+  /**
+   * @deprecated Use {@link #getProbeScore()} instead.
+   */
+  @Deprecated public int probe_score;
 
-  public Map<String, String> tags;
+  /**
+   * @deprecated Use {@link #getTags()} instead.
+   */
+  @Deprecated public Map<String, String> tags;
 
   public String getFilename() {
     return filename;

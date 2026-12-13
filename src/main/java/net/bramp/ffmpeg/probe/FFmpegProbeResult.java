@@ -7,14 +7,33 @@ import java.util.List;
 
 /** TODO Make this immutable. */
 public class FFmpegProbeResult {
-  public FFmpegError error;
-  public FFmpegFormat format;
-  public List<FFmpegStream> streams;
-  public List<FFmpegChapter> chapters;
+  /**
+   * @deprecated Use {@link #getError()} instead.
+   */
+  @Deprecated public FFmpegError error;
+
+  /**
+   * @deprecated Use {@link #getFormat()} instead.
+   */
+  @Deprecated public FFmpegFormat format;
+
+  /**
+   * @deprecated Use {@link #getStreams()} instead.
+   */
+  @Deprecated public List<FFmpegStream> streams;
+
+  /**
+   * @deprecated Use {@link #getChapters()} instead.
+   */
+  @Deprecated public List<FFmpegChapter> chapters;
 
   private List<FFmpegPacket> packets;
   private List<FFmpegFrame> frames;
-  public List<FFmpegFrameOrPacket> packets_and_frames;
+
+  /**
+   * @deprecated Use {@link #getPacketsAndFrames()} instead.
+   */
+  @Deprecated public List<FFmpegFrameOrPacket> packets_and_frames;
 
   public FFmpegError getError() {
     return error;

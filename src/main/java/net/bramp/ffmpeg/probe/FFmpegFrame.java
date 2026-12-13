@@ -4,23 +4,90 @@ import net.bramp.ffmpeg.shared.CodecType;
 
 /** Represents a decoded frame from an FFprobe result. */
 public class FFmpegFrame implements FFmpegFrameOrPacket {
-  public CodecType media_type;
-  public int stream_index;
-  public int key_frame;
-  public long pkt_pts;
-  public double pkt_pts_time;
-  public long pkt_dts;
-  public double pkt_dts_time;
-  public long best_effort_timestamp;
-  public float best_effort_timestamp_time;
-  public long pkt_duration;
-  public float pkt_duration_time;
-  public long pkt_pos;
-  public long pkt_size;
-  public String sample_fmt;
-  public int nb_samples;
-  public int channels;
-  public String channel_layout;
+  /**
+   * @deprecated Use {@link #getMediaType()} instead.
+   */
+  @Deprecated public CodecType media_type;
+
+  /**
+   * @deprecated Use {@link #getStreamIndex()} instead.
+   */
+  @Deprecated public int stream_index;
+
+  /**
+   * @deprecated Use {@link #getKeyFrame()} instead.
+   */
+  @Deprecated public int key_frame;
+
+  /**
+   * @deprecated Use {@link #getPktPts()} instead.
+   */
+  @Deprecated public long pkt_pts;
+
+  /**
+   * @deprecated Use {@link #getPktPtsTime()} instead.
+   */
+  @Deprecated public double pkt_pts_time;
+
+  /**
+   * @deprecated Use {@link #getPktDts()} instead.
+   */
+  @Deprecated public long pkt_dts;
+
+  /**
+   * @deprecated Use {@link #getPktDtsTime()} instead.
+   */
+  @Deprecated public double pkt_dts_time;
+
+  /**
+   * @deprecated Use {@link #getBestEffortTimestamp()} instead.
+   */
+  @Deprecated public long best_effort_timestamp;
+
+  /**
+   * @deprecated Use {@link #getBestEffortTimestampTime()} instead.
+   */
+  @Deprecated public float best_effort_timestamp_time;
+
+  /**
+   * @deprecated Use {@link #getPktDuration()} instead.
+   */
+  @Deprecated public long pkt_duration;
+
+  /**
+   * @deprecated Use {@link #getPktDurationTime()} instead.
+   */
+  @Deprecated public float pkt_duration_time;
+
+  /**
+   * @deprecated Use {@link #getPktPos()} instead.
+   */
+  @Deprecated public long pkt_pos;
+
+  /**
+   * @deprecated Use {@link #getPktSize()} instead.
+   */
+  @Deprecated public long pkt_size;
+
+  /**
+   * @deprecated Use {@link #getSampleFmt()} instead.
+   */
+  @Deprecated public String sample_fmt;
+
+  /**
+   * @deprecated Use {@link #getNbSamples()} instead.
+   */
+  @Deprecated public int nb_samples;
+
+  /**
+   * @deprecated Use {@link #getChannels()} instead.
+   */
+  @Deprecated public int channels;
+
+  /**
+   * @deprecated Use {@link #getChannelLayout()} instead.
+   */
+  @Deprecated public String channel_layout;
 
   public CodecType getMediaType() {
     return media_type;

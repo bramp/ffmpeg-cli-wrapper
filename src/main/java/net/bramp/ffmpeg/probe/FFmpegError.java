@@ -6,8 +6,15 @@ import java.io.Serializable;
 public class FFmpegError implements Serializable {
   private static final long serialVersionUID = 1L;
 
-  public int code;
-  public String string;
+  /**
+   * @deprecated Use {@link #getCode()} instead.
+   */
+  @Deprecated public int code;
+
+  /**
+   * @deprecated Use {@link #getString()} instead.
+   */
+  @Deprecated public String string;
 
   public int getCode() {
     return code;
