@@ -3,6 +3,7 @@ package net.bramp.ffmpeg;
 import static net.bramp.ffmpeg.FFmpegUtils.*;
 import static org.junit.Assert.assertEquals;
 
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import org.junit.Test;
 
@@ -72,6 +73,20 @@ public class FFmpegUtilsTest {
   @Test(expected = IllegalArgumentException.class)
   public void testParseBitrateInvalidNumber() {
     parseBitrate("12.3");
+  }
+
+  @Test
+  public void testDurationFormattingIgnoresDefaultLocale() {
+    Locale original = Locale.getDefault(Locale.Category.FORMAT);
+    try {
+      Locale.setDefault(Locale.Category.FORMAT, Locale.GERMANY);
+      assertEquals("1.5", millisToSeconds(1500));
+      Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag("ar-EG-u-nu-arab"));
+      assertEquals("00:00:01", toTimecode(1, TimeUnit.SECONDS));
+      assertEquals("00:00:01.5", toTimecode(1500, TimeUnit.MILLISECONDS));
+    } finally {
+      Locale.setDefault(Locale.Category.FORMAT, original);
+    }
   }
 
   @Test
