@@ -10,6 +10,7 @@ import com.google.common.base.CharMatcher;
 import com.google.errorprone.annotations.InlineMe;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -75,10 +76,11 @@ public final class FFmpegUtils {
 
     String result;
     if (ns == 0) {
-      result = String.format("%02d:%02d:%02d", hours, minutes, seconds);
+      result = String.format(Locale.ROOT, "%02d:%02d:%02d", hours, minutes, seconds);
     } else {
       result =
-          ZERO.trimTrailingFrom(String.format("%02d:%02d:%02d.%09d", hours, minutes, seconds, ns));
+          ZERO.trimTrailingFrom(
+              String.format(Locale.ROOT, "%02d:%02d:%02d.%09d", hours, minutes, seconds, ns));
     }
 
     return prefix + result;
@@ -97,7 +99,7 @@ public final class FFmpegUtils {
       return String.valueOf(millis / 1000);
     }
     // Use up to 3 decimal places, trim trailing zeros
-    String s = String.format("%.3f", millis / 1000.0);
+    String s = String.format(Locale.ROOT, "%.3f", millis / 1000.0);
     s = s.contains(".") ? s.replaceAll("0+$", "").replaceAll("\\.$", "") : s;
     return s;
   }
