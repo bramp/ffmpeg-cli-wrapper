@@ -12,7 +12,7 @@ A fluent interface for running FFmpeg from Java.
 [![Maven](https://img.shields.io/maven-central/v/net.bramp.ffmpeg/ffmpeg.svg)](http://mvnrepository.com/artifact/net.bramp.ffmpeg/ffmpeg)
 [![Libraries.io](https://img.shields.io/librariesio/github/bramp/ffmpeg-cli-wrapper.svg)](https://libraries.io/github/bramp/ffmpeg-cli-wrapper)
 
-[GitHub](https://github.com/bramp/ffmpeg-cli-wrapper) | [API docs](https://bramp.github.io/ffmpeg-cli-wrapper/) | [Examples](EXAMPLES.md)
+[GitHub](https://github.com/bramp/ffmpeg-cli-wrapper) | [API docs](https://bramp.net/ffmpeg-cli-wrapper/) | [Examples](EXAMPLES.md)
 
 ## Install
 
