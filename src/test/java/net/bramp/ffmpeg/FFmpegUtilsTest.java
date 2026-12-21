@@ -57,6 +57,20 @@ public class FFmpegUtilsTest {
   }
 
   @Test
+  public void testFromTimecodeIsExact() {
+    assertEquals(1001000000L, fromTimecode("00:00:01.001"));
+    assertEquals(1001000000L, fromTimecode("00:00:01.001000"));
+    assertEquals(
+        TimeUnit.MILLISECONDS.toNanos(1001), fromTimecode(toTimecode(1001, TimeUnit.MILLISECONDS)));
+  }
+
+  @Test
+  public void testParseBitrateIsExact() {
+    assertEquals(16300, parseBitrate("16.3kbits/s"));
+    assertEquals(100000100, parseBitrate("100000.1kbits/s"));
+  }
+
+  @Test
   public void testParseBitrate() {
     assertEquals(12300, parseBitrate("12.3kbits/s"));
     assertEquals(1000, parseBitrate("1kbits/s"));
