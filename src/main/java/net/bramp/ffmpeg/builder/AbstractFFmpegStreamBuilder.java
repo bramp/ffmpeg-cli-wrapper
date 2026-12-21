@@ -756,7 +756,7 @@ public abstract class AbstractFFmpegStreamBuilder<T extends AbstractFFmpegStream
       args.add("-s", video_size);
 
     } else if (video_width != 0 && video_height != 0) {
-      args.add("-s", String.format("%dx%d", video_width, video_height));
+      args.add("-s", video_width + "x" + video_height);
     }
 
     // TODO: What if width is set but heigh isn't. We don't seem to do anything

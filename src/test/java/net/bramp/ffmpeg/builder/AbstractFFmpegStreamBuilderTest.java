@@ -8,6 +8,7 @@ import static org.junit.Assert.assertEquals;
 
 import com.google.common.collect.ImmutableList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import org.apache.commons.lang3.math.Fraction;
 import org.junit.Test;
@@ -149,6 +150,19 @@ public abstract class AbstractFFmpegStreamBuilderTest {
     List<String> command = getBuilder().setVideoWidth(1920).setVideoHeight(1080).build(0);
 
     assertThat(removeCommon(command), is(ImmutableList.of("-s", "1920x1080")));
+  }
+
+  @Test
+  public void testVideoResolutionUsesAsciiDigits() {
+    Locale original = Locale.getDefault(Locale.Category.FORMAT);
+    try {
+      Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag("ar-EG-u-nu-arab"));
+      List<String> command = getBuilder().setVideoResolution(1920, 1080).build(0);
+
+      assertThat(removeCommon(command), is(ImmutableList.of("-s", "1920x1080")));
+    } finally {
+      Locale.setDefault(Locale.Category.FORMAT, original);
+    }
   }
 
   @Test
