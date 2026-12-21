@@ -10,6 +10,7 @@ import com.google.common.base.CharMatcher;
 import com.google.errorprone.annotations.InlineMe;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import java.math.BigDecimal;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -124,10 +125,9 @@ public final class FFmpegUtils {
     long sign = m.group(1).equals("-") ? -1 : 1;
     long hours = Long.parseLong(m.group(2));
     long mins = Long.parseLong(m.group(3));
-    double secs = Double.parseDouble(m.group(4));
+    long secsNanos = new BigDecimal(m.group(4)).movePointRight(9).longValue();
 
-    return sign
-        * (HOURS.toNanos(hours) + MINUTES.toNanos(mins) + (long) (SECONDS.toNanos(1) * secs));
+    return sign * (HOURS.toNanos(hours) + MINUTES.toNanos(mins) + secsNanos);
   }
 
   /**
@@ -147,7 +147,7 @@ public final class FFmpegUtils {
       throw new IllegalArgumentException("Invalid bitrate '" + bitrate + "'");
     }
 
-    return (long) (Float.parseFloat(m.group(1)) * 1000);
+    return new BigDecimal(m.group(1)).movePointRight(3).longValue();
   }
 
   static Gson getGson() {
