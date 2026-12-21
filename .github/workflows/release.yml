@@ -105,6 +105,30 @@ jobs:
       - name: Generate Javadoc
         run: mvn javadoc:javadoc --batch-mode --no-transfer-progress -Dgpg.skip
 
+      - name: Inject Google Analytics (GA4)
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+
+          snippet = """<!-- Google tag (gtag.js) -->
+          <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L223FGX0D"></script>
+          <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', 'G-8L223FGX0D', { content_group: 'ffmpeg-cli-wrapper' });
+          </script>
+          </head>"""
+
+          count = 0
+          for path in Path("target/reports/apidocs").rglob("*.html"):
+              text = path.read_text(encoding="utf-8")
+              if "</head>" in text and "G-8L223FGX0D" not in text:
+                  path.write_text(text.replace("</head>", snippet, 1), encoding="utf-8")
+                  count += 1
+          print(f"Injected GA4 into {count} Javadoc HTML files")
+          EOF
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
