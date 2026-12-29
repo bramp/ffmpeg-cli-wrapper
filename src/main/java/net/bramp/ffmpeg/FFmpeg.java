@@ -4,7 +4,6 @@ import static com.google.common.base.MoreObjects.firstNonNull;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.common.collect.ImmutableList;
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
@@ -146,26 +145,23 @@ public class FFmpeg extends FFcommon {
     checkIfFfmpeg();
 
     if (this.codecs == null) {
-      codecs = new ArrayList<>();
+      this.codecs =
+          readProcess(
+              ImmutableList.of(path, "-codecs"),
+              r -> {
+                List<Codec> parsed = new ArrayList<>();
+                String line;
+                while ((line = r.readLine()) != null) {
+                  Matcher m = CODECS_REGEX.matcher(line);
+                  if (!m.matches()) {
+                    continue;
+                  }
 
-      Process p = runFunc.run(ImmutableList.of(path, "-codecs"));
-      try {
-        BufferedReader r = wrapInReader(p);
-        String line;
-        while ((line = r.readLine()) != null) {
-          Matcher m = CODECS_REGEX.matcher(line);
-          if (!m.matches()) {
-            continue;
-          }
+                  parsed.add(new Codec(m.group(2), m.group(3), m.group(1)));
+                }
 
-          codecs.add(new Codec(m.group(2), m.group(3), m.group(1)));
-        }
-
-        throwOnError(p);
-        this.codecs = ImmutableList.copyOf(codecs);
-      } finally {
-        p.destroy();
-      }
+                return ImmutableList.copyOf(parsed);
+              });
     }
 
     return codecs;
@@ -176,36 +172,33 @@ public class FFmpeg extends FFcommon {
     checkIfFfmpeg();
 
     if (this.filters == null) {
-      filters = new ArrayList<>();
+      this.filters =
+          readProcess(
+              ImmutableList.of(path, "-filters"),
+              r -> {
+                List<Filter> parsed = new ArrayList<>();
+                String line;
+                while ((line = r.readLine()) != null) {
+                  Matcher m = FILTERS_REGEX.matcher(line);
+                  if (!m.matches()) {
+                    continue;
+                  }
 
-      Process p = runFunc.run(ImmutableList.of(path, "-filters"));
-      try {
-        BufferedReader r = wrapInReader(p);
-        String line;
-        while ((line = r.readLine()) != null) {
-          Matcher m = FILTERS_REGEX.matcher(line);
-          if (!m.matches()) {
-            continue;
-          }
+                  // (?<inputpattern>[AVN|]+)->(?<outputpattern>[AVN|]+)\s+(?<description>.*)$
 
-          // (?<inputpattern>[AVN|]+)->(?<outputpattern>[AVN|]+)\s+(?<description>.*)$
+                  parsed.add(
+                      new Filter(
+                          m.group("timelinesupport").equals("T"),
+                          m.group("slicethreading").equals("S"),
+                          m.group("commandsupport").equals("C"),
+                          m.group("name"),
+                          new FilterPattern(m.group("inputpattern")),
+                          new FilterPattern(m.group("outputpattern")),
+                          m.group("description")));
+                }
 
-          filters.add(
-              new Filter(
-                  m.group("timelinesupport").equals("T"),
-                  m.group("slicethreading").equals("S"),
-                  m.group("commandsupport").equals("C"),
-                  m.group("name"),
-                  new FilterPattern(m.group("inputpattern")),
-                  new FilterPattern(m.group("outputpattern")),
-                  m.group("description")));
-        }
-
-        throwOnError(p);
-        this.filters = ImmutableList.copyOf(filters);
-      } finally {
-        p.destroy();
-      }
+                return ImmutableList.copyOf(parsed);
+              });
     }
 
     return this.filters;
@@ -216,26 +209,23 @@ public class FFmpeg extends FFcommon {
     checkIfFfmpeg();
 
     if (this.formats == null) {
-      formats = new ArrayList<>();
+      this.formats =
+          readProcess(
+              ImmutableList.of(path, "-formats"),
+              r -> {
+                List<Format> parsed = new ArrayList<>();
+                String line;
+                while ((line = r.readLine()) != null) {
+                  Matcher m = FORMATS_REGEX.matcher(line);
+                  if (!m.matches()) {
+                    continue;
+                  }
 
-      Process p = runFunc.run(ImmutableList.of(path, "-formats"));
-      try {
-        BufferedReader r = wrapInReader(p);
-        String line;
-        while ((line = r.readLine()) != null) {
-          Matcher m = FORMATS_REGEX.matcher(line);
-          if (!m.matches()) {
-            continue;
-          }
+                  parsed.add(new Format(m.group(2), m.group(3), m.group(1)));
+                }
 
-          formats.add(new Format(m.group(2), m.group(3), m.group(1)));
-        }
-
-        throwOnError(p);
-        this.formats = ImmutableList.copyOf(formats);
-      } finally {
-        p.destroy();
-      }
+                return ImmutableList.copyOf(parsed);
+              });
     }
     return formats;
   }
@@ -245,29 +235,29 @@ public class FFmpeg extends FFcommon {
     checkIfFfmpeg();
 
     if (this.pixelFormats == null) {
-      pixelFormats = new ArrayList<>();
+      this.pixelFormats =
+          readProcess(
+              ImmutableList.of(path, "-pix_fmts"),
+              r -> {
+                List<PixelFormat> parsed = new ArrayList<>();
+                String line;
+                while ((line = r.readLine()) != null) {
+                  Matcher m = PIXEL_FORMATS_REGEX.matcher(line);
+                  if (!m.matches()) {
+                    continue;
+                  }
+                  String flags = m.group(1);
 
-      Process p = runFunc.run(ImmutableList.of(path, "-pix_fmts"));
-      try {
-        BufferedReader r = wrapInReader(p);
-        String line;
-        while ((line = r.readLine()) != null) {
-          Matcher m = PIXEL_FORMATS_REGEX.matcher(line);
-          if (!m.matches()) {
-            continue;
-          }
-          String flags = m.group(1);
+                  parsed.add(
+                      new PixelFormat(
+                          m.group(2),
+                          Integer.parseInt(m.group(3)),
+                          Integer.parseInt(m.group(4)),
+                          flags));
+                }
 
-          pixelFormats.add(
-              new PixelFormat(
-                  m.group(2), Integer.parseInt(m.group(3)), Integer.parseInt(m.group(4)), flags));
-        }
-
-        throwOnError(p);
-        this.pixelFormats = ImmutableList.copyOf(pixelFormats);
-      } finally {
-        p.destroy();
-      }
+                return ImmutableList.copyOf(parsed);
+              });
     }
 
     return pixelFormats;
@@ -278,14 +268,10 @@ public class FFmpeg extends FFcommon {
     checkIfFfmpeg();
 
     if (this.channelLayouts == null) {
-      Process p = runFunc.run(ImmutableList.of(path, "-layouts"));
-
-      try {
-        BufferedReader r = wrapInReader(p);
-        this.channelLayouts = Collections.unmodifiableList(InfoParser.parseLayouts(r));
-      } finally {
-        p.destroy();
-      }
+      this.channelLayouts =
+          readProcess(
+              ImmutableList.of(path, "-layouts"),
+              r -> Collections.unmodifiableList(InfoParser.parseLayouts(r)));
     }
 
     return this.channelLayouts;

@@ -79,26 +79,18 @@ public class FFprobe extends FFcommon {
   public FFmpegProbeResult probe(List<String> args) throws IOException {
     checkIfFfprobe();
 
-    Process p = runFunc.run(path(args));
-    try {
-      Reader reader = wrapInReader(p);
-      if (LOG.isDebugEnabled()) {
-        reader = new LoggingFilterReader(reader, LOG);
-      }
-
-      FFmpegProbeResult result = gson.fromJson(reader, FFmpegProbeResult.class);
-
-      throwOnError(p, result);
-
-      if (result == null) {
-        throw new IllegalStateException("Gson returned null, which shouldn't happen :(");
-      }
-
-      return result;
-
-    } finally {
-      p.destroy();
+    FFmpegProbeResult result =
+        readProcess(
+            path(args),
+            stdout -> {
+              Reader reader = LOG.isDebugEnabled() ? new LoggingFilterReader(stdout, LOG) : stdout;
+              return gson.fromJson(reader, FFmpegProbeResult.class);
+            },
+            this::throwOnError);
+    if (result == null) {
+      throw new IllegalStateException("Gson returned null, which shouldn't happen :(");
     }
+    return result;
   }
 
   /**
