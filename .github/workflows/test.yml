@@ -76,6 +76,10 @@ jobs:
             exit 1
           fi
 
+      - name: Test Python tooling scripts
+        if: matrix.java-version == '21'
+        run: python3 -m unittest discover -s tools -v
+
   dependency-submission:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
