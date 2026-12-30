@@ -92,12 +92,12 @@ public class ReadmeTest {
     FFmpegFormat format = probeResult.getFormat();
     System.out.format(
         "%nFile: '%s' ; Format: '%s' ; Duration: %.3fs",
-        format.filename, format.format_long_name, format.duration);
+        format.getFilename(), format.getFormatLongName(), format.getDuration());
 
     FFmpegStream stream = probeResult.getStreams().get(0);
     System.out.format(
         "%nCodec: '%s' ; Width: %dpx ; Height: %dpx",
-        stream.codec_long_name, stream.width, stream.height);
+        stream.getCodecLongName(), stream.getWidth(), stream.getHeight());
     // <!-- /readme -->
     // <!-- /example -->
   }
@@ -125,7 +125,7 @@ public class ReadmeTest {
             new ProgressListener() {
 
               // Using the FFmpegProbeResult determine the duration of the input
-              final double duration_ns = in.getFormat().duration * TimeUnit.SECONDS.toNanos(1);
+              final double duration_ns = in.getFormat().getDuration() * TimeUnit.SECONDS.toNanos(1);
 
               @Override
               public void progress(Progress progress) {
@@ -237,7 +237,7 @@ public class ReadmeTest {
         executor.createJob(
             builder,
             new ProgressListener() {
-              final double duration_ns = in.getFormat().duration * TimeUnit.SECONDS.toNanos(1);
+              final double duration_ns = in.getFormat().getDuration() * TimeUnit.SECONDS.toNanos(1);
 
               @Override
               public void progress(Progress progress) {
