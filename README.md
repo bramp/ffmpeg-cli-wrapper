@@ -34,6 +34,17 @@ We currently support Java 11 and above. Use Maven to install the dependency.
 
 ## Usage
 
+### Process output
+
+FFmpeg and FFprobe diagnostics go to the SLF4J logger `net.bramp.ffmpeg.FFcommon` at INFO
+by default. They are kept separate from stdout so they cannot corrupt probe JSON.
+To capture stderr instead, call `setProcessErrorStream` with an `Appendable`, for example
+`ffmpeg.setProcessErrorStream(System.err)`. The wrapper preserves line endings and leaves
+the destination open. `setProcessOutputStream` still controls stdout for `run`.
+
+The two streams are drained concurrently. Use a thread-safe destination if you send both
+to the same object. If you call `RunProcessFunction.run` directly, drain both pipes yourself.
+
 ### Video Encoding
 
 Code:

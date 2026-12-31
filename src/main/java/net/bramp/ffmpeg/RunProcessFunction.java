@@ -9,8 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Simple function that creates a Process with the arguments, and returns a BufferedReader reading
- * stdout.
+ * Starts a process with separate stdout and stderr pipes. Direct callers must drain both.
  *
  * @author bramp
  */
@@ -33,7 +32,6 @@ public class RunProcessFunction implements ProcessFunction {
     if (workingDirectory != null) {
       builder.directory(workingDirectory);
     }
-    builder.redirectErrorStream(true);
     return builder.start();
   }
 

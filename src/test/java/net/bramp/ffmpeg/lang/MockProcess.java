@@ -16,7 +16,7 @@ class MockProcess extends Process {
   public MockProcess(InputStream stdout) {
     this.stdin = null; // TODO make this something
     this.stdout = stdout;
-    this.stderr = null; // TODO make this return nothing.
+    this.stderr = InputStream.nullInputStream();
   }
 
   public MockProcess(OutputStream stdin, InputStream stdout, InputStream stderr) {
